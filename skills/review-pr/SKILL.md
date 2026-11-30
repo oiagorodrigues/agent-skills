@@ -97,6 +97,7 @@ Comment only on things that cause a bug, a regression, a security problem, data 
 - Skip generated files, lockfiles and vendored code, and anything lint, the formatter or the type check in CI already enforces.
 - Fewer, correct comments beat many weak ones. A review with zero findings is a valid result.
 - Two exceptions are never blocking and never required: "Design" lane suggestions (DRY, abstractions, patterns) and a PR description that doesn't match the code. Post them as `suggestion (non-blocking)` or `note:` only when the gain is concrete, with the principle and the `file:line` evidence that make it apply here.
+- Praise sits outside this bar too. When something on someone else's PR is worth repeating (a test that proves a hard property, a measured win, a pattern the next change should copy, a risk handled better than the codebase usually does), post a `**praise:**` comment on that `file:line` that names the thing and why it's worth reusing. Keep it to one or two per review, specific, and never generic ("nice work", "LGTM") or used to soften a blocking finding. Most reviews have none.
 
 ### Likelihood times impact
 
@@ -223,6 +224,7 @@ The lead (you, not a reviewer) judges every finding. Don't merge reviewer output
    - **Consider**: scores 5 or more but unverified, or a judgment call the author should weigh.
    - **Noted**: real but scores below 5, or a pre-existing bug the PR neither introduces nor worsens (never Act on). Proposed as an issue to file (see "Likelihood times impact"), filed only once the user approves.
    - **Dismissed**: fails the review bar or is wrong. One line on why, so the user can overrule it.
+   - **Praise**: what the review bar's praise rule allows, with the `file:line` and the comment ready to post. Usually empty.
 5. Tag each with its dimension: correctness, intent, security, performance, design, contract (cross-repo), data or migration, tests, or repo rule. Design findings and description mismatches go in Consider or Noted, never Act on. The one exception is a lock with no whiteboard defense, which is tagged correctness (lane 9).
 6. Turn conflicts the evidence can't settle into open questions.
 
@@ -239,7 +241,7 @@ The lead (you, not a reviewer) judges every finding. Don't merge reviewer output
 ## Output format for a full review
 
 1. Verdict: approve, comment or request changes, in one line with the reason, and the SHA reviewed.
-2. Numbered items grouped by bucket (Act on, Consider, Noted, Dismissed), highest score first. Each one: `file:line`, dimension, the likelihood × impact score, what breaks and when, whether it is verified and how (command, test or caller read), and the fix if clear. For Act on and Consider, add the inline comment in English, ready to post. Skip comment texts when the user authored the PR.
+2. Numbered items grouped by bucket (Act on, Consider, Noted, Dismissed, Praise), highest score first; Praise items carry no score. Each one: `file:line`, dimension, the likelihood × impact score, what breaks and when, whether it is verified and how (command, test or caller read), and the fix if clear. For Act on and Consider, add the inline comment in English, ready to post. Skip comment texts when the user authored the PR.
 3. Impact: side effects and the areas, repos and projects the change reaches, each with file and line or the search that found it, the safety fact and the step it reached, or the one-line "searched X, Y, Z; no consumers" note.
 4. Checklist: every area the review covers, one line each, with one of three results: "checked, no issue", "checked, findings #3, #5" (the item numbers above), or "not applicable" with the reason from the diff ("no migration in the diff", "no UI files changed"). The areas are the nine lanes, the frontend and backend lanes, the impact analysis, each specialist in "Specialist checks" (ran with its trigger, or skipped with why), and each section of `engineering-practices` (comments and docstrings, types, naming, errors, testing, design principles and patterns, transactions and events, performance, security, data and contract changes, observability, flags and config, dependencies, infrastructure as code) plus the language skill for the changed files. A line never says "not applicable" without the reason, and never "checked" for an area nobody looked at.
 5. Open questions.
