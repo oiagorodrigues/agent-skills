@@ -100,6 +100,7 @@ Portuguese DMs with close Brazilian colleagues are a different register (lowerca
 ## Concise, clear and compelling
 
 - Lead with the point: the problem, the number that proves it, the ask. A reader who stops after the first paragraph should know what is being proposed and why.
+- When a finding needs a decision from the reader, open with the decision and its options, then explain the mechanism behind it.
 - Cut every sentence that doesn't change what the reader knows or decides. Prefer one strong number to five weak ones.
 - Short sections. Tables only where the reader compares several things across the same attributes.
 - Make the case with specifics (measured numbers, a concrete failure, a cost) instead of adjectives.

@@ -27,8 +27,11 @@ For example, the owner of a coffee wholesaler that sells about $3M a month opens
 Follow the Datadog MCP's own setup first: load the matching Datadog skill (`load_datadog_skill`, `list_datadog_skills`) and read data through `execute_code`.
 
 - APM keeps data for as long as the workspace values say. Query by `resource_name` (the endpoint or task), not by service alone, so the numbers belong to the code path in question.
+- Indexed spans are only what the retention filters keep. Before using span counts as totals or comparing groups on them, compare the indexed count with the trace hits metric over the same window. For a monitor or a long comparison, use a span-based metric, and confirm each source's retention in the tool before saying how far back its data goes.
+- A custom tag can land under a key that a middleware or library rewrites (a prefix, for example). List the attributes of one real span or log before concluding a tag is missing.
 - RUM keeps data for as long as the workspace values say. Use it for views and users per company: how many customers hit a page and how often.
 - Errors: use RUM errors and Sentry together, and line them up with deploys (Datadog deployment events, `get_change_stories`, merged PRs and release tags). An error that starts at a deploy points to that deploy's PRs.
+- Some tools tag a resource created through their API or MCP (a notebook, dashboard or monitor) as AI-created, and the API can't remove the tag. Tell the user, so they can remove it in the UI.
 
 ## Trace spans
 
@@ -63,7 +66,7 @@ Prove every number on two sources. Run the query yourself, then confirm it on a 
 - **A copy of prod data** (the workspace values say whether staging holds one): check `MAX(created_on)` to see how old the copy is. Because this is real customer data, report counts and aggregates only, with no names, emails, addresses or other personal fields in the output.
 - **Prod warehouse** (connection and schemas in the workspace values): when staging holds a prod copy, run the same query on staging and in the warehouse and compare the results. They should match to within the rows created since the staging copy and staging's own test rows. Explain any larger gap before you use either number.
 - **Prod SQL for the user to run:** follow the table prefix and the syntax limits the workspace values give for the user's client.
-- Count active entities in a recent window (last 12 months), not all-time totals. A table with 4,800 rows and none from the last two years points to a feature nobody uses.
+- Count active entities in a recent window (last 12 months), not all-time totals. A table with 4,800 rows and none from the last two years points to a feature nobody uses. A status field doesn't prove activity, so measure it from transactions in that window (an active customer is one with orders in it).
 - Code shows what the system can do; whether anyone uses it comes from data. Follow the claim to the customers it serves and check they exist today: a validator that supports a country means nothing when the data shows no orders from that country in years.
 
 ## Reporting

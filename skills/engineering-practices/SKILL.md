@@ -17,6 +17,7 @@ When a rule names a file under `references/`, read that file for the reasoning a
 
 - Read the target files, their tests and the closest sibling before changing anything, and follow the pattern the surrounding code already uses.
 - Don't guess. Confirm every claim before you state it, as "Facts and evidence" in `~/.agents/AGENTS.md` says. Ask when the instructions are ambiguous, when several approaches look equally valid, or when a change would alter public behavior. Write down working assumptions until they are verified.
+- Read a field's definition before stating what it holds; similarly named fields can hold different values (a wholesale price and a discounted price).
 - Before copying how an earlier PR solved something, check what actually happened. A past PR only shows what someone tried, and its own conclusions can be wrong: one PR claimed Terraform couldn't archive a repo when the real failure was the order of operations.
   - Read its CI or apply logs and comments for the exact error and the order of operations. "The apply failed" doesn't mean "the tool can't do this".
   - Search the repo for the established pattern before inventing one.
@@ -247,7 +248,8 @@ These are the rules for writing code. To review a diff, PR or feature for securi
 
 - Configuration comes from the environment, read from one source per environment with a declared type and default, through typed access. Add an environment variable only when it is secret or differs between deployed environments.
 - Config is code: find what reads a setting at runtime, because an import search won't.
-- Test every flag treatment, including the default and the failure value. A flag-gated change must not break when the flag is off.
+- Test every flag treatment, including the default and the failure value. A flag-gated change must not break when the flag is off. After merging the base branch into a flag-gated change, run the base's new tests in the touched files under each flag value.
+- When a flag gates a hot path, record its value on the request's trace span so the two groups can be compared, and confirm the tag reaches the backend under its real key before relying on it.
 - Roll out a risky change to a slice first (one tenant, a flag percentage, a canary), name the metric that would show it broke, and widen only after it holds (`references/delivery-rules.md`).
 - When you take a change past review (landing it, watching prod after the deploy, cleaning up), follow `references/delivery-rules.md`, section 5.
 - Don't mistake a permanent gate for a temporary rollout flag.
@@ -278,7 +280,7 @@ These are the rules for writing code. To review a diff, PR or feature for securi
 ## Commits, PRs and review
 
 - Commits and PR titles follow Conventional Commits (lowercase, imperative), with breaking changes marked. Fix lint and check failures in the same commit, not a fixup.
-- Keep PRs small and single-purpose; don't mix refactors or cleanups into a feature or fix. Link the ticket.
+- Keep PRs small and single-purpose; don't mix refactors or cleanups into a feature or fix. Link the ticket. A small change for the same purpose (the trace tag for the flag the PR adds) goes in the same PR, not a separate one.
 - When a rename, extract or move would make a behavior change smaller, propose it to the user as a separate PR that changes no behavior and lands first (tidy first); squash merge erases separate commits, so only a separate PR keeps it apart (`references/delivery-rules.md`).
 - PR descriptions follow the `create-pr` skill. Detail on a confusing change follows the "current state only" rule under "Comments and docstrings".
 - Every PR is rebased onto the current base and re-tested before it lands, passes CI, and is reviewed by a person with domain knowledge.

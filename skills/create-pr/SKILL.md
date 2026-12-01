@@ -69,6 +69,7 @@ Keep the body between 1,000 and 2,000 characters, not counting blocks bots appen
 - The one-way or two-way door line comes from Matt Pocock's pr skill (MIT, https://github.com/mattpocock/skills). Write "one-way door" plainly when it is one, so the reviewer slows down.
 - No headings beyond these three, no tables, no restating the diff file by file, no long verification write-ups.
 - Point to a ticket or doc for background instead of retelling it.
+- Put paths, file names, flags, functions and commands in backticks. Cite where a fact came from only when a reviewer needs the source to check the claim.
 - Show the draft to the user before creating or editing the PR, unless they already said to post.
 - Always open the PR as a draft (`gh pr create --draft`) unless the user says to open it ready for review.
 - Before opening or pushing, read the diff for any change the task doesn't need (a drive-by fix, a refactor of shared code, a file outside the feature). Revert it. Keep it only with a concrete reason, and then leave an inline PR comment on that line saying why it's in this PR (`gh api repos/<owner>/<repo>/pulls/<n>/comments` with `path`, `line` and `commit_id`).
