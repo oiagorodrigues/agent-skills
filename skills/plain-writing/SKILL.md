@@ -85,6 +85,7 @@ Keep from the author's best messages:
 - Pushback with the cost and an alternative: "This would block the user until it's closed. We can keep the same behavior as the other flow and show an Alert with the validation error below the field."
 - Status as done, proof, what's next: "Both are done and deployed. I tested them on staging and everything works as expected. I'll watch the alerts for related issues."
 - Answers to customer support and product lead with the answer (confirmed or not, the cause) and add the plan only when there is one, in one message.
+- Agreement or a check's result without the measurements behind it: "Agreed. Every check from the old file is in the included skills. Once this merges, I'll replay some old PRs through Code Review and Bugbot." In a reply or comment, leave out the limits, sizes and measurements you checked ("at 57 KB of the 150 KB limit") unless the reader asked for them or disputes the point; keep them ready for the follow-up.
 - In text other people read (Slack, PR descriptions, review comments and replies, Jira, Confluence, docs), every reference is a link on a short label: "fixed in commit [`bd09722`](<commit url>)", "this [PR](<pr url>) proposes...", "here is the [proposal](<doc url>)". Never a bare commit hash, PR number or ticket key the reader has to look up, and never a bare URL in the sentence. Commits link to `https://github.com/<org>/<repo>/commit/<full-sha>`. Syntax per destination: Markdown `[label](<url>)` on GitHub, Confluence and Markdown docs; in Jira through the MCP, Markdown or the editor's link; in Slack web, the add-link dialog (see `reply-with-standing`). Chat replies to the user keep raw URLs.
 
 Hard rules, everywhere:
@@ -103,7 +104,7 @@ Portuguese DMs with close Brazilian colleagues are a different register (lowerca
 - When a finding needs a decision from the reader, open with the decision and its options, then explain the mechanism behind it.
 - Cut every sentence that doesn't change what the reader knows or decides. Prefer one strong number to five weak ones.
 - Short sections. Tables only where the reader compares several things across the same attributes.
-- Make the case with specifics (measured numbers, a concrete failure, a cost) instead of adjectives.
+- When the text argues for a change (a proposal, a pitch, a PR description), make the case with specifics (measured numbers, a concrete failure, a cost) instead of adjectives. A reply that agrees or reports a check needs only the conclusion (see "The author's voice").
 - When the text argues for a technical change or describes a technical trade-off, frame it in business terms with the `business-first-pitch` skill.
 - End with the decision or action needed, not a summary.
 
