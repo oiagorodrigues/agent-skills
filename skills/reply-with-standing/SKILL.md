@@ -67,7 +67,7 @@ The user may be frustrated, and the frustration may be justified. The reply stil
 
 ## 4. Shape of the reply
 
-Hard limit: 250 characters, URLs not counted. Count with `printf %s "<reply>" | wc -m` before handing it back. The only exception is a PR description, which follows `create-pr`. If the reply doesn't fit, it's answering more than was asked: keep the answer and drop the rest.
+Hard limit: 250 characters, URLs not counted. Count with `printf %s "<reply>" | wc -m` before handing it back. The exceptions are a PR description, which follows `create-pr`, and a write-up post that shares a doc or what an investigation found with the team: three short paragraphs and a list of links at most, in the shape `plain-writing` gives under "The author's voice". If the reply doesn't fit, it's answering more than was asked: keep the answer and drop the rest.
 
 In one message, in this order:
 

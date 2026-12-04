@@ -86,6 +86,9 @@ Keep from the author's best messages:
 - Status as done, proof, what's next: "Both are done and deployed. I tested them on staging and everything works as expected. I'll watch the alerts for related issues."
 - Answers to customer support and product lead with the answer (confirmed or not, the cause) and add the plan only when there is one, in one message.
 - Agreement or a check's result without the measurements behind it: "Agreed. Every check from the old file is in the included skills. Once this merges, I'll replay some old PRs through Code Review and Bugbot." In a reply or comment, leave out the limits, sizes and measurements you checked ("at 57 KB of the 150 KB limit") unless the reader asked for them or disputes the point; keep them ready for the follow-up.
+- A write-up post, which shares a doc or what an investigation found with the team, is a short first-person story: what I was trying to do, what blocked me, what unblocked it and what came out of it. It opens with one line that links the doc and says when to read it, says plainly what was hard and uses the one number the reader feels: "Here's a quick read for next week. I was struggling to find why big orders were taking over 9s, even with the optimizations I pushed."
+- A verdict gives both sides in one sentence, then the reason in cost or customer terms and what I did about it: "The profiler is great, but it should be used with caution. It's billed per host, so I opened a PR to turn it off."
+- In Slack, seconds have no space ("9s"), the team's own abbreviations are fine ("DD"), an announcement puts its key numbers in bold, and a list of tickets is one linked title per line.
 - In text other people read (Slack, PR descriptions, review comments and replies, Jira, Confluence, docs), every reference is a link on a short label: "fixed in commit [`bd09722`](<commit url>)", "this [PR](<pr url>) proposes...", "here is the [proposal](<doc url>)". Never a bare commit hash, PR number or ticket key the reader has to look up, and never a bare URL in the sentence. Commits link to `https://github.com/<org>/<repo>/commit/<full-sha>`. Syntax per destination: Markdown `[label](<url>)` on GitHub, Confluence and Markdown docs; in Jira through the MCP, Markdown or the editor's link; in Slack web, the add-link dialog (see `reply-with-standing`). Chat replies to the user keep raw URLs.
 
 Hard rules, everywhere:
@@ -94,7 +97,8 @@ Hard rules, everywhere:
 - No "X covers/answers the why:" or "[Topic]:" lead-ins before the point. Write "Git history says that most are 2019 copies...", never "Git history covers the why: most are 2019 copies...". This applies to the sentence frames suggested in Learning sections too.
 - Messages to other people (Slack, PR comments and replies, Jira and Confluence comments, emails) follow the `reply-with-standing` skill for length, the ask, ownership and tone. PR descriptions follow `create-pr`.
 - No profanity or venting in anything work-related.
-- No typos or grammar slips. The author's recurring ones: "than" for "then", "I advice", "a easy", "I'll not able", "I'll can", "Ill", "23th", "what you think?", "the the". Fix them silently.
+- Write an action as done only once it is done. Until the PR is merged and deployed, write "I opened a PR to turn it off".
+- No typos or grammar slips. The author's recurring ones: "than" for "then", "I advice", "a easy", "I'll not able", "I'll can", "Ill", "23th", "what you think?", "the the", "the most part of" for "most of", "points of attention" for "things to fix", "for the next week" for "for next week". Fix them silently.
 
 Portuguese DMs with close Brazilian colleagues are a different register (lowercase, "kk", slang). Don't formalize those unless the author asks.
 
